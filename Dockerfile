@@ -19,4 +19,4 @@ RUN DEBUG=True python manage.py collectstatic --noinput
 # Create media directory
 RUN mkdir -p /app/media
 
-CMD ["gunicorn", "--bind", "0.0.0.0:8000", "fitness.wsgi:application"]
+CMD ["gunicorn", "--bind", "0.0.0.0:8000", "--workers", "3", "--threads", "8", "--timeout", "120", "--worker-class", "gthread", "--max-requests", "1000", "--max-requests-jitter", "100", "fitness.wsgi:application"]

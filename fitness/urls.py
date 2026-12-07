@@ -7,6 +7,8 @@ from django.views.static import serve as static_serve
 from drf_spectacular.views import SpectacularAPIView, SpectacularRedocView, SpectacularSwaggerView
 from rest_framework_simplejwt.views import TokenObtainPairView, TokenRefreshView
 
+from .views import health_check
+
 api_v1_patterns = [
     path('', include('accounts.urls')),
     path('', include('gyms.urls')),
@@ -30,6 +32,7 @@ api_v1_patterns = [
     ),
     path('token/', TokenObtainPairView.as_view(), name='token_obtain_pair'),
     path('token/refresh/', TokenRefreshView.as_view(), name='token_refresh'),
+    path('health/', health_check, name='health_check'),
 ]
 
 urlpatterns = [
